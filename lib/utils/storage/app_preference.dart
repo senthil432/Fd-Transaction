@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AppSharedPref {
   final String _token = "Token";
+  final String _transData = "TransData";
 
   static SharedPreferences? _preferences;
 
@@ -52,5 +54,83 @@ class AppSharedPref {
       return data;
     }
     return '';
+  }
+
+  // Transaction Data
+  set addTransData(TransactionData transactionData) {
+    _saveToDisk(_transData, json.encode(transactionData.toJson()));
+  }
+
+  TransactionData? get getTransData {
+    String? transData = _getFromDisk(_transData);
+    if(transData != null) {
+      return TransactionData.fromJson(jsonDecode(transData));
+    }
+    return null;
+  }
+}
+
+class TransactionData {
+  String? date;
+  String? time;
+  int? kycrecordsinitiated;
+  int? kycrecordscustomerapprovalpending;
+  int? kycrecordscustomeresigned;
+  int? kycrecordssubmittedtokra;
+  int? kycrecordskycverified;
+  int? kycrecordsinprogress;
+  int? kycrecordsadminsubmissionpending;
+  int? kycsftppending;
+  int? kycsftpfailed;
+  int? kycsftpsubmitted;
+  int? kycrecordscustomeresignpending;
+
+  TransactionData(
+      this.date,
+      this.time,
+      this.kycrecordsinitiated,
+      this.kycrecordscustomerapprovalpending,
+      this.kycrecordscustomeresigned,
+      this.kycrecordssubmittedtokra,
+      this.kycrecordskycverified,
+      this.kycrecordsinprogress,
+      this.kycrecordsadminsubmissionpending,
+      this.kycsftppending,
+      this.kycsftpfailed,
+      this.kycsftpsubmitted,
+      this.kycrecordscustomeresignpending);
+
+  TransactionData.fromJson(Map<String, dynamic> json) {
+    date = json['date'];
+    time = json['time'];
+    kycrecordsinitiated = json['kycrecordsinitiated'];
+    kycrecordscustomerapprovalpending = json['kycrecordscustomerapprovalpending'];
+    kycrecordscustomeresigned = json['kycrecordscustomeresigned'];
+    kycrecordssubmittedtokra = json['kycrecordssubmittedtokra'];
+    kycrecordskycverified = json['kycrecordskycverified'];
+    kycrecordsinprogress = json['kycrecordsinprogress'];
+    kycrecordsadminsubmissionpending = json['kycrecordsadminsubmissionpending'];
+    kycsftppending = json['kycsftppending'];
+    kycsftpfailed = json['kycsftpfailed'];
+    kycsftpsubmitted = json['kycsftpsubmitted'];
+    kycrecordscustomeresignpending = json['kycrecordscustomeresignpending'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['date'] = date;
+    data['time'] = time;
+    data['kycrecordsinitiated'] = kycrecordsinitiated;
+    data['kycrecordscustomerapprovalpending'] = kycrecordscustomerapprovalpending;
+    data['kycrecordscustomeresigned'] = kycrecordscustomeresigned;
+    data['kycrecordssubmittedtokra'] = kycrecordssubmittedtokra;
+    data['kycrecordskycverified'] = kycrecordskycverified;
+    data['kycrecordsinprogress'] = kycrecordsinprogress;
+    data['kycrecordsadminsubmissionpending'] = kycrecordsadminsubmissionpending;
+    data['kycsftppending'] = kycsftppending;
+    data['kycsftpfailed'] = kycsftpfailed;
+    data['kycsftpsubmitted'] = kycsftpsubmitted;
+    data['kycrecordscustomeresignpending'] = kycrecordscustomeresignpending;
+    return data;
   }
 }

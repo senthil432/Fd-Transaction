@@ -2,9 +2,8 @@ import 'package:fd_transaction/provider/home_provider.dart';
 import 'package:fd_transaction/ui/fd_transaction_page.dart';
 import 'package:fd_transaction/utils/constants/app_colors.dart';
 import 'package:fd_transaction/utils/constants/app_text_style.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:fd_transaction/utils/storage/app_preference.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -41,6 +40,7 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
     return Consumer<HomeProvider>(builder: (context, provider, _) {
       _homeProvider = provider;
       List<KRAReportDataRes> data = _homeProvider.data;
+      List<TransactionData> differData = _homeProvider.differData;
 
       return SingleChildScrollView(
         child: Container(
@@ -80,6 +80,16 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                     ],
                   )),
               hSpace(5),
+              Align(
+                alignment: Alignment.topRight,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 10, right: 10),
+                  child: Text(
+                      style: AppTextStyle.txt16Black,
+                      'Last sync : ${differData[0].date} - ${differData[0].time}'),
+                ),
+              ),
+              hSpace(5),
               if (_homeProvider.data.isEmpty)
                 const SizedBox()
               else
@@ -91,6 +101,7 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                       AppColors.lightBlue,
                       AppColors.white,
                       AppColors.blue,
+                      differData[0].kycrecordsinitiated.toString(),
                     ),
                     Container(
                       padding: const EdgeInsets.all(10),
@@ -106,14 +117,16 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                               Column(
                                 children: [
                                   listItem(
-                                    'E-sign Pending',
-                                    data[0]
-                                        .kycrecordscustomeresignpending
-                                        .toString(),
-                                    AppColors.lightRed,
-                                    AppColors.white,
-                                    AppColors.red,
-                                  ),
+                                      'E-sign Pending',
+                                      data[0]
+                                          .kycrecordscustomeresignpending
+                                          .toString(),
+                                      AppColors.lightRed,
+                                      AppColors.white,
+                                      AppColors.red,
+                                      differData[0]
+                                          .kycrecordscustomeresignpending
+                                          .toString()),
                                   hSpace(10),
                                   listItem(
                                     'Submission Pending',
@@ -123,6 +136,9 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                     AppColors.lightRed,
                                     AppColors.white,
                                     AppColors.red,
+                                    differData[0]
+                                        .kycrecordsadminsubmissionpending
+                                        .toString(),
                                   ),
                                   hSpace(10),
                                   listItem(
@@ -131,6 +147,7 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                     AppColors.lightRed,
                                     AppColors.white,
                                     AppColors.red,
+                                    differData[0].kycsftppending.toString(),
                                   ),
                                   hSpace(10),
                                   listItem(
@@ -139,6 +156,7 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                     AppColors.lightRed,
                                     AppColors.white,
                                     AppColors.red,
+                                    differData[0].kycsftpfailed.toString(),
                                   ),
                                   hSpace(10),
                                   listItem(
@@ -149,6 +167,9 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                     AppColors.lightRed,
                                     AppColors.white,
                                     AppColors.red,
+                                    differData[0]
+                                        .kycrecordscustomerapprovalpending
+                                        .toString(),
                                   ),
                                 ],
                               ),
@@ -163,6 +184,9 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                     AppColors.lightGreen,
                                     AppColors.white,
                                     AppColors.green,
+                                    differData[0]
+                                        .kycrecordscustomeresigned
+                                        .toString(),
                                   ),
                                   hSpace(10),
                                   listItem(
@@ -171,6 +195,9 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                     AppColors.lightGreen,
                                     AppColors.white,
                                     AppColors.green,
+                                    differData[0]
+                                        .kycrecordssubmittedtokra
+                                        .toString(),
                                   ),
                                   hSpace(10),
                                   listItem(
@@ -179,6 +206,7 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                     AppColors.lightGreen,
                                     AppColors.white,
                                     AppColors.green,
+                                    differData[0].kycsftpsubmitted.toString(),
                                   ),
                                   hSpace(10),
                                   listItem(
@@ -187,6 +215,9 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                     AppColors.lightGreen,
                                     AppColors.white,
                                     AppColors.green,
+                                    differData[0]
+                                        .kycrecordsinprogress
+                                        .toString(),
                                   ),
                                   hSpace(10),
                                   listItem(
@@ -195,6 +226,9 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                     AppColors.lightGreen,
                                     AppColors.white,
                                     AppColors.green,
+                                    differData[0]
+                                        .kycrecordskycverified
+                                        .toString(),
                                   ),
                                 ],
                               )
@@ -213,68 +247,146 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
   }
 
   Widget listItem(String title, String content, Color bgColor, Color txtColor,
-      Color circleColor) {
+      Color circleColor, String differValue) {
     return Container(
       width: MediaQuery.of(context).size.width * 0.43,
-      padding: const EdgeInsets.all(5),
+      padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10), color: bgColor),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
             textAlign: TextAlign.center,
             style: AppTextStyle.txt16Black,
           ),
-          hSpace(10),
-          CircleAvatar(
-            backgroundColor: circleColor,
-            radius: 30,
-            child: Text(content,
-                style: TextStyle(
-                  fontFamily: AppFonts.openSans,
-                  fontSize: 20.sp,
-                  fontStyle: FontStyle.normal,
-                  fontWeight: FontWeight.bold,
-                  color: txtColor,
-                )),
-          )
+          hSpace(5),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              CircleAvatar(
+                backgroundColor: bgColor,
+                radius: 30,
+                child: Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: Text(content,
+                      style: TextStyle(
+                        fontFamily: AppFonts.openSans,
+                        fontSize: 20.sp,
+                        fontStyle: FontStyle.normal,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black,
+                      )),
+                ),
+              ),
+              differValue.isEmpty || differValue == '0'
+                  ? CircleAvatar(
+                      backgroundColor: bgColor,
+                      radius: 30,
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: Text(differValue,
+                            style: TextStyle(
+                              fontFamily: AppFonts.openSans,
+                              fontSize: 20.sp,
+                              fontStyle: FontStyle.normal,
+                              fontWeight: FontWeight.bold,
+                              color: bgColor,
+                            )),
+                      ),
+                    )
+                  : CircleAvatar(
+                      backgroundColor: circleColor,
+                      radius: 30,
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: Text(differValue,
+                            style: TextStyle(
+                              fontFamily: AppFonts.openSans,
+                              fontSize: 20.sp,
+                              fontStyle: FontStyle.normal,
+                              fontWeight: FontWeight.bold,
+                              color: txtColor,
+                            )),
+                      ),
+                    )
+            ],
+          ),
         ],
       ),
     );
   }
 
   Widget listItem2(String title, String content, Color bgColor, Color txtColor,
-      Color circleColor) {
+      Color circleColor, String differValue) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(5),
+      padding: const EdgeInsets.all(8),
       margin: const EdgeInsets.only(top: 5, left: 10, right: 10),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10), color: bgColor),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
             textAlign: TextAlign.center,
             style: AppTextStyle.txt16Black,
           ),
-          hSpace(10),
-          CircleAvatar(
-            backgroundColor: circleColor,
-            radius: 40,
-            child: Padding(
-              padding: const EdgeInsets.all(4),
-              child: Text(content,
-                  style: TextStyle(
-                    fontFamily: AppFonts.openSans,
-                    fontSize: 20.sp,
-                    fontStyle: FontStyle.normal,
-                    fontWeight: FontWeight.bold,
-                    color: txtColor,
-                  )),
-            ),
-          )
+          hSpace(8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              CircleAvatar(
+                backgroundColor: bgColor,
+                radius: 30,
+                child: Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: Text(content,
+                      style: TextStyle(
+                        fontFamily: AppFonts.openSans,
+                        fontSize: 20.sp,
+                        fontStyle: FontStyle.normal,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black,
+                      )),
+                ),
+              ),
+              wSpace(20),
+              differValue.isEmpty || differValue == '0'
+                  ? CircleAvatar(
+                      backgroundColor: bgColor,
+                      radius: 30,
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: Text(differValue,
+                            style: TextStyle(
+                              fontFamily: AppFonts.openSans,
+                              fontSize: 20.sp,
+                              fontStyle: FontStyle.normal,
+                              fontWeight: FontWeight.bold,
+                              color: bgColor,
+                            )),
+                      ),
+                    )
+                  : CircleAvatar(
+                      backgroundColor: circleColor,
+                      radius: 30,
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: Text(differValue,
+                            style: TextStyle(
+                              fontFamily: AppFonts.openSans,
+                              fontSize: 20.sp,
+                              fontStyle: FontStyle.normal,
+                              fontWeight: FontWeight.bold,
+                              color: txtColor,
+                            )),
+                      ),
+                    )
+            ],
+          ),
         ],
       ),
     );
