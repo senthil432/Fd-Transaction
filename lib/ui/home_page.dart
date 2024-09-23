@@ -126,37 +126,40 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                       AppColors.red,
                                       differData[0]
                                           .kycrecordscustomeresignpending
-                                          .toString()),
+                                          .toString(), AppColors.black,),
                                   hSpace(10),
                                   listItem(
                                     'Submission Pending',
                                     data[0]
                                         .kycrecordsadminsubmissionpending
                                         .toString(),
-                                    AppColors.lightRed,
+                                    AppColors.yellow,
+                                    AppColors.yellow,
                                     AppColors.white,
-                                    AppColors.red,
                                     differData[0]
                                         .kycrecordsadminsubmissionpending
                                         .toString(),
-                                  ),
-                                  hSpace(10),
-                                  listItem(
-                                    'SFTP Pending',
-                                    data[0].kycsftppending.toString(),
-                                    AppColors.lightRed,
-                                    AppColors.white,
-                                    AppColors.red,
-                                    differData[0].kycsftppending.toString(),
+                                      AppColors.white
                                   ),
                                   hSpace(10),
                                   listItem(
                                     'SFTP Failed',
                                     data[0].kycsftpfailed.toString(),
-                                    AppColors.lightRed,
+                                    AppColors.purple,
+                                    AppColors.purple,
                                     AppColors.white,
-                                    AppColors.red,
                                     differData[0].kycsftpfailed.toString(),
+                                      AppColors.white
+                                  ),
+                                  hSpace(10),
+                                  listItem(
+                                    'SFTP Pending',
+                                    data[0].kycsftppending.toString(),
+                                      AppColors.lightRed,
+                                      AppColors.white,
+                                      AppColors.red,
+                                    differData[0].kycsftppending.toString(),
+                                      AppColors.black
                                   ),
                                   hSpace(10),
                                   listItem(
@@ -170,6 +173,7 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                     differData[0]
                                         .kycrecordscustomerapprovalpending
                                         .toString(),
+                                      AppColors.black
                                   ),
                                 ],
                               ),
@@ -187,6 +191,7 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                     differData[0]
                                         .kycrecordscustomeresigned
                                         .toString(),
+                                      AppColors.black
                                   ),
                                   hSpace(10),
                                   listItem(
@@ -198,6 +203,7 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                     differData[0]
                                         .kycrecordssubmittedtokra
                                         .toString(),
+                                      AppColors.black
                                   ),
                                   hSpace(10),
                                   listItem(
@@ -207,6 +213,7 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                     AppColors.white,
                                     AppColors.green,
                                     differData[0].kycsftpsubmitted.toString(),
+                                      AppColors.black
                                   ),
                                   hSpace(10),
                                   listItem(
@@ -218,6 +225,7 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                     differData[0]
                                         .kycrecordsinprogress
                                         .toString(),
+                                      AppColors.black
                                   ),
                                   hSpace(10),
                                   listItem(
@@ -229,6 +237,7 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                     differData[0]
                                         .kycrecordskycverified
                                         .toString(),
+                                      AppColors.black
                                   ),
                                 ],
                               )
@@ -246,8 +255,8 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
     });
   }
 
-  Widget listItem(String title, String content, Color bgColor, Color txtColor,
-      Color circleColor, String differValue) {
+  Widget listItem(String title, String content, Color bgColor, Color circleTxtColor,
+      Color circleColor, String differValue, Color txtColor) {
     return Container(
       width: MediaQuery.of(context).size.width * 0.43,
       padding: const EdgeInsets.all(8),
@@ -259,7 +268,13 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
           Text(
             title,
             textAlign: TextAlign.center,
-            style: AppTextStyle.txt16Black,
+            style:  TextStyle(
+              fontFamily: AppFonts.openSans,
+              fontSize: 16.sp,
+              fontStyle: FontStyle.normal,
+              fontWeight: FontWeight.bold,
+              color: txtColor,
+            ),
           ),
           hSpace(5),
           Row(
@@ -276,7 +291,7 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                         fontSize: 20.sp,
                         fontStyle: FontStyle.normal,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.black,
+                        color: txtColor,
                       )),
                 ),
               ),
@@ -307,7 +322,7 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                               fontSize: 20.sp,
                               fontStyle: FontStyle.normal,
                               fontWeight: FontWeight.bold,
-                              color: txtColor,
+                              color: circleTxtColor,
                             )),
                       ),
                     )
