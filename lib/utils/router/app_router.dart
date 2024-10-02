@@ -1,8 +1,8 @@
-import 'package:fd_transaction/ui/home_page.dart';
+import 'package:fd_transaction/ui/home/home_page.dart';
 import 'package:flutter/material.dart';
-import '../../ui/fd_payment_page.dart';
-import '../../ui/fd_transaction_page.dart';
-import '../../ui/validate_product_page.dart';
+import '../../ui/fdtrans/fd_payment_page.dart';
+import '../../ui/fdtrans/fd_transaction_page.dart';
+import '../../ui/fdtrans/validate_product_page.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {

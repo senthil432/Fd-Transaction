@@ -2,9 +2,9 @@ import 'package:fd_transaction/provider/validate_product_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
-import '../base/base_page.dart';
-import '../utils/constants/app_colors.dart';
-import '../utils/constants/app_text_style.dart';
+import '../../base/base_page.dart';
+import '../../utils/constants/app_colors.dart';
+import '../../utils/constants/app_text_style.dart';
 
 class ValidateProductPage extends BasePage {
   static const id = 'ValidateProductPage';

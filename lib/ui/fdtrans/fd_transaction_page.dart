@@ -3,7 +3,7 @@ import 'package:fd_transaction/utils/constants/app_colors.dart';
 import 'package:fd_transaction/utils/constants/app_text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../base/base_page.dart';
+import '../../base/base_page.dart';
 
 class FDTransactionPage extends BasePage {
   static const id = 'FDTransactionPage';

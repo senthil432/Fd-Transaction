@@ -121,7 +121,7 @@ class AuthRepo extends BaseRepo {
   }
 
   // KRA Record
-  Future<Either<dynamic, List<KRAReportDataRes>>> getKRARecord(Map<String, String> input) async {
+  Future<Either<dynamic, KRAReportDataRes>> getKRARecord(Map<String, String> input) async {
     try {
       final response = await apiClient.apiClient(
         path: apiKRARecord,
@@ -132,8 +132,7 @@ class AuthRepo extends BaseRepo {
       return response.fold((l) {
         return Left(l);
       }, (r) {
-        List<dynamic> jsonList = jsonDecode(r);
-        final response = kraRecordResFromJson(jsonList);
+        final response = kraRecordResFromJson(r.toString());
         return Right(response);
       });
     } catch (e) {

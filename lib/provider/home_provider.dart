@@ -5,8 +5,9 @@ import 'package:intl/intl.dart';
 import '../model/kra_report_res.dart';
 
 class HomeProvider extends BaseProvider {
-  List<KRAReportDataRes> data = [];
+  List<Result> result = [];
   List<TransactionData> differData = [];
+  List<ExistingReport> summaryReport = [];
 
   // KRA Record
   Future<void> getKRARecordDetails() async {
@@ -19,23 +20,28 @@ class HomeProvider extends BaseProvider {
     response.fold((l) {
       errorToast(l);
     }, (r) {
-      data.clear();
-      data.addAll(r);
+      result.clear();
+      summaryReport.clear();
 
-      setValues(r);
+      errorToast('ApiSuccess');
+
+      result.addAll(r.result ?? []);
+
+      setValues(r.result ?? []);
+      setSummaryReport(r.summaryReport ?? []);
     });
     notifyListeners();
   }
 
-  void setValues(List<KRAReportDataRes> res) {
+  void setValues(List<Result> res) {
+    errorToast('SetKycDetails');
 
     final now = DateTime.now();
     final String time = DateFormat('hh:mm a').format(now);
-    final String date = "${now.day} ${getMonth(now.month.toString())} ${now.year}";
-
+    final String date =
+        "${now.day} ${getMonth(now.month.toString())} ${now.year}";
 
     if (pref.getTransData != null) {
-
       // Difference between old and new data...
       final int kycrecordsinitiated =
           res[0].kycrecordsinitiated! - pref.getTransData!.kycrecordsinitiated!;
@@ -62,6 +68,10 @@ class HomeProvider extends BaseProvider {
       final int kycrecordscustomeresignpending =
           res[0].kycrecordscustomeresignpending! -
               pref.getTransData!.kycrecordscustomeresignpending!;
+      final int kycholdcount =
+          res[0].kycholdcount! - pref.getTransData!.kycholdcount!;
+      final int kycrejectedcount =
+          res[0].kycrejectedcount! - pref.getTransData!.kycrejectedcount!;
 
       final differValues = TransactionData(
           pref.getTransData!.date,
@@ -76,11 +86,12 @@ class HomeProvider extends BaseProvider {
           kycsftppending,
           kycsftpfailed,
           kycsftpsubmitted,
-          kycrecordscustomeresignpending);
+          kycrecordscustomeresignpending,
+          kycholdcount,
+          kycrejectedcount);
 
       differData.clear();
       differData.add(differValues);
-
 
       // Update the local data..
       final data = TransactionData(
@@ -96,18 +107,16 @@ class HomeProvider extends BaseProvider {
           res[0].kycsftppending,
           res[0].kycsftpfailed,
           res[0].kycsftpsubmitted,
-          res[0].kycrecordscustomeresignpending);
+          res[0].kycrecordscustomeresignpending,
+          res[0].kycholdcount,
+          res[0].kycrejectedcount);
 
       pref.addTransData = data;
-
     } else {
-
       // Difference between old and new data...
       // initially it should be zero..
-      final differValues = TransactionData(
-          date,
-          time,
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+      final differValues =
+          TransactionData(date, time, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
       differData.add(differValues);
 
       // Add Data to local
@@ -124,9 +133,72 @@ class HomeProvider extends BaseProvider {
           res[0].kycsftppending,
           res[0].kycsftpfailed,
           res[0].kycsftpsubmitted,
-          res[0].kycrecordscustomeresignpending);
+          res[0].kycrecordscustomeresignpending,
+          res[0].kycholdcount,
+          res[0].kycrejectedcount);
       pref.addTransData = data;
-
     }
+
+    notifyListeners();
+  }
+
+  void setSummaryReport(List<SummaryReport> list) {
+    errorToast('SetSummaryDetails');
+    summaryReport.clear();
+
+    if (pref.getSummaryReport.isNotEmpty) {
+
+      final newData = list.length;
+      final oldData = pref.getSummaryReport.length;
+
+      if(newData == oldData) {
+
+        for (var value in list) {
+          var matchingValue1 = pref.getSummaryReport.firstWhere(
+                (value1) => value.name == value1.name,
+            orElse: () => null!,
+          );
+
+          if (matchingValue1 != null) {
+            bool alreadyExists = summaryReport.any((report) => report.name == value.name);
+            if (!alreadyExists) {
+              summaryReport.add(ExistingReport(
+                name: value.name,
+                count: value.count,
+                completedCount: value.count! - matchingValue1.count!,
+              ));
+            }
+          }
+        }
+
+        pref.getSummaryReport.clear();
+        pref.addSummaryReport = list;
+
+      } else {
+        pref.getSummaryReport.clear();
+        pref.addSummaryReport = list;
+
+        list.asMap().forEach((key, value) {
+          summaryReport.add(ExistingReport(
+            name: value.name,
+            count: value.count,
+            completedCount: 0
+          ));
+        });
+      }
+
+    } else {
+      pref.getSummaryReport.clear();
+      pref.addSummaryReport = list;
+
+      list.asMap().forEach((key, value) {
+        summaryReport.add(ExistingReport(
+            name: value.name,
+            count: value.count,
+            completedCount: 0
+        ));
+      });
+    }
+    notifyListeners();
   }
 }

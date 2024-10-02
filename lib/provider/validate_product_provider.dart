@@ -2,7 +2,7 @@ import 'package:fd_transaction/base/base_provider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../ui/fd_payment_page.dart';
+import '../ui/fdtrans/fd_payment_page.dart';
 import '../utils/constants/app_messages.dart';
 
 class ValidateProductProvider extends BaseProvider {

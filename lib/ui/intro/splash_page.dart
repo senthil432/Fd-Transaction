@@ -1,8 +1,7 @@
 import 'dart:async';
-import 'package:fd_transaction/ui/home_page.dart';
-import 'package:fd_transaction/utils/constants/app_colors.dart';
+import 'package:fd_transaction/ui/home/home_page.dart';
 import 'package:flutter/material.dart';
-import '../../base/base_page.dart';
+import '../../../base/base_page.dart';
 
 class SplashPage extends BasePage {
   const SplashPage({super.key});
@@ -30,13 +29,11 @@ class _SplashPageState extends BaseState<SplashPage> {
             height: double.infinity,
             width: double.infinity,
             color: Colors.white,
-            child: const Center(
+            child:  Center(
               child: Padding(
-                padding: EdgeInsets.only(left: 40, right: 40),
-                child: Icon(
-                  Icons.monetization_on_outlined,
-                  size: 100,
-                  color: AppColors.blue,
+                padding: const EdgeInsets.only(left: 40, right: 40),
+                child: Image.asset(
+                  'assets/img_splash.png'
                 ),
               ),
             )));

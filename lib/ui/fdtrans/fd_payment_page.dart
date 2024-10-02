@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import '../base/base_page.dart';
-import '../provider/fd_payment_provider.dart';
-import '../utils/constants/app_colors.dart';
+import '../../base/base_page.dart';
+import '../../provider/fd_payment_provider.dart';
+import '../../utils/constants/app_colors.dart';
 
 class FdPaymentPage extends BasePage {
   static const id = 'FdPaymentPage';

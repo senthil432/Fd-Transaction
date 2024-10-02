@@ -2,7 +2,7 @@ import 'package:fd_transaction/provider/fd_payment_provider.dart';
 import 'package:fd_transaction/provider/fd_transaction_provider.dart';
 import 'package:fd_transaction/provider/home_provider.dart';
 import 'package:fd_transaction/provider/validate_product_provider.dart';
-import 'package:fd_transaction/ui/splash_page.dart';
+import 'package:fd_transaction/ui/intro/splash_page.dart';
 import 'package:fd_transaction/utils/constants/app_loader.dart';
 import 'package:fd_transaction/utils/di/app_di.dart';
 import 'package:fd_transaction/utils/router/app_router.dart';

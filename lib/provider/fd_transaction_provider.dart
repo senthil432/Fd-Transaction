@@ -1,9 +1,9 @@
 import 'package:fd_transaction/base/base_provider.dart';
-import 'package:fd_transaction/ui/validate_product_page.dart';
+import 'package:fd_transaction/ui/fdtrans/validate_product_page.dart';
 import 'package:fd_transaction/utils/constants/app_messages.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import '../ui/fd_payment_page.dart';
+import '../ui/fdtrans/fd_payment_page.dart';
 
 class FDTransactionProvider extends BaseProvider {
   String panNo = '';

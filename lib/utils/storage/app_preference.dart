@@ -1,9 +1,11 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../model/kra_report_res.dart';
 
 class AppSharedPref {
   final String _token = "Token";
   final String _transData = "TransData";
+  final String _summaryReport = "SummaryReport";
 
   static SharedPreferences? _preferences;
 
@@ -42,7 +44,6 @@ class AppSharedPref {
     return value;
   }
 
-
   // Token
   set token(String value) {
     _saveToDisk(_token, value);
@@ -63,10 +64,29 @@ class AppSharedPref {
 
   TransactionData? get getTransData {
     String? transData = _getFromDisk(_transData);
-    if(transData != null) {
+    if (transData != null) {
       return TransactionData.fromJson(jsonDecode(transData));
     }
     return null;
+  }
+
+  // Summary Report
+  set addSummaryReport(List<SummaryReport> report) {
+    List<String> jsonStringList =
+        report.map((person) => jsonEncode(person.toJson())).toList();
+    _saveToDisk(_summaryReport, jsonStringList);
+  }
+
+  List<SummaryReport> get getSummaryReport {
+    List<dynamic> jsonStringList = _getFromDisk(_summaryReport) ?? [];
+    List<String> safeJsonStringList = jsonStringList.whereType<String>().toList();
+
+    if (safeJsonStringList.isNotEmpty) {
+      return safeJsonStringList
+          .map((jsonString) => SummaryReport.fromJson(jsonDecode(jsonString)))
+          .toList();
+    }
+    return [];
   }
 }
 
@@ -84,6 +104,8 @@ class TransactionData {
   int? kycsftpfailed;
   int? kycsftpsubmitted;
   int? kycrecordscustomeresignpending;
+  int? kycholdcount;
+  int? kycrejectedcount;
 
   TransactionData(
       this.date,
@@ -98,13 +120,16 @@ class TransactionData {
       this.kycsftppending,
       this.kycsftpfailed,
       this.kycsftpsubmitted,
-      this.kycrecordscustomeresignpending);
+      this.kycrecordscustomeresignpending,
+      this.kycholdcount,
+      this.kycrejectedcount);
 
   TransactionData.fromJson(Map<String, dynamic> json) {
     date = json['date'];
     time = json['time'];
     kycrecordsinitiated = json['kycrecordsinitiated'];
-    kycrecordscustomerapprovalpending = json['kycrecordscustomerapprovalpending'];
+    kycrecordscustomerapprovalpending =
+        json['kycrecordscustomerapprovalpending'];
     kycrecordscustomeresigned = json['kycrecordscustomeresigned'];
     kycrecordssubmittedtokra = json['kycrecordssubmittedtokra'];
     kycrecordskycverified = json['kycrecordskycverified'];
@@ -114,6 +139,8 @@ class TransactionData {
     kycsftpfailed = json['kycsftpfailed'];
     kycsftpsubmitted = json['kycsftpsubmitted'];
     kycrecordscustomeresignpending = json['kycrecordscustomeresignpending'];
+    kycholdcount = json['kycholdcount'];
+    kycrejectedcount = json['kycrejectedcount'];
   }
 
   Map<String, dynamic> toJson() {
@@ -121,7 +148,8 @@ class TransactionData {
     data['date'] = date;
     data['time'] = time;
     data['kycrecordsinitiated'] = kycrecordsinitiated;
-    data['kycrecordscustomerapprovalpending'] = kycrecordscustomerapprovalpending;
+    data['kycrecordscustomerapprovalpending'] =
+        kycrecordscustomerapprovalpending;
     data['kycrecordscustomeresigned'] = kycrecordscustomeresigned;
     data['kycrecordssubmittedtokra'] = kycrecordssubmittedtokra;
     data['kycrecordskycverified'] = kycrecordskycverified;
@@ -131,6 +159,8 @@ class TransactionData {
     data['kycsftpfailed'] = kycsftpfailed;
     data['kycsftpsubmitted'] = kycsftpsubmitted;
     data['kycrecordscustomeresignpending'] = kycrecordscustomeresignpending;
+    data['kycholdcount'] = kycholdcount;
+    data['kycrejectedcount'] = kycrejectedcount;
     return data;
   }
 }
