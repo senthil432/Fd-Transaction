@@ -2,6 +2,7 @@ import 'package:fd_transaction/provider/home_provider.dart';
 import 'package:fd_transaction/ui/fdtrans/fd_transaction_page.dart';
 import 'package:fd_transaction/utils/constants/app_colors.dart';
 import 'package:fd_transaction/utils/constants/app_text_style.dart';
+import 'package:fd_transaction/utils/notification/local_notification.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
@@ -23,6 +24,7 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
 
   @override
   void initState() {
+    notificationPermission();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       _homeProvider.getToken().then((value) {
         _homeProvider.getKRARecordDetails().then((value) {
@@ -63,11 +65,18 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
         wSpace(15),
         ElevatedButton(
             onPressed: () {
-              _homeProvider.getToken().then((value) {
+              /* _homeProvider.getToken().then((value) {
                 _homeProvider.getKRARecordDetails().then((value) {
                   setState(() {});
                 });
-              });
+              });*/
+
+              _homeProvider.notificationId++;
+
+              LocalNotifications().showGroupNotification(
+                  _homeProvider.notificationId,
+                  '${_homeProvider.notificationId} - Boharr track',
+                  'boharr transaction triggered.');
             },
             child: Text(
               'Refresh',
@@ -144,7 +153,8 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                               AppColors.lightOrange,
                               AppColors.white,
                               AppColors.red,
-                              _homeProvider.summaryReport[pos].completedCount.toString(),
+                              _homeProvider.summaryReport[pos].completedCount
+                                  .toString(),
                               AppColors.black,
                             );
                           }),
@@ -152,14 +162,17 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                     hSpace(10),
                     totalView(
                       'Total',
-                      _homeProvider.result.isEmpty ? '0' :
-                      _homeProvider.result[0].kycrecordsinitiated.toString(),
+                      _homeProvider.result.isEmpty
+                          ? '0'
+                          : _homeProvider.result[0].kycrecordsinitiated
+                              .toString(),
                       AppColors.blue,
                       AppColors.blue,
                       AppColors.white,
                       _homeProvider.differData.isEmpty
                           ? '0'
-                          : _homeProvider.differData[0].kycrecordsinitiated.toString(),
+                          : _homeProvider.differData[0].kycrecordsinitiated
+                              .toString(),
                     ),
                   ],
                 ),
@@ -185,81 +198,104 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                 children: [
                                   listItem(
                                     'E-sign Pending',
-                                    _homeProvider.result.isEmpty ? '0' :
-                                    _homeProvider.result[0]
-                                        .kycrecordscustomeresignpending
-                                        .toString(),
+                                    _homeProvider.result.isEmpty
+                                        ? '0'
+                                        : _homeProvider.result[0]
+                                            .kycrecordscustomeresignpending
+                                            .toString(),
                                     AppColors.lightRed,
                                     AppColors.white,
                                     AppColors.red,
-                                    _homeProvider.differData.isEmpty ? '0' :
-                                    _homeProvider.differData[0]
-                                        .kycrecordscustomeresignpending
-                                        .toString(),
+                                    _homeProvider.differData.isEmpty
+                                        ? '0'
+                                        : _homeProvider.differData[0]
+                                            .kycrecordscustomeresignpending
+                                            .toString(),
                                     AppColors.black,
                                   ),
                                   hSpace(8),
                                   listItem(
                                       'Submission Pending',
-                                      _homeProvider.result.isEmpty ? '0' :
-                                      _homeProvider.result[0]
-                                          .kycrecordsadminsubmissionpending
-                                          .toString(),
+                                      _homeProvider.result.isEmpty
+                                          ? '0'
+                                          : _homeProvider.result[0]
+                                              .kycrecordsadminsubmissionpending
+                                              .toString(),
                                       AppColors.yellow,
                                       AppColors.yellow,
                                       AppColors.white,
-                                      _homeProvider.differData.isEmpty ? '0' :
-                                      _homeProvider.differData[0]
-                                          .kycrecordsadminsubmissionpending
-                                          .toString(),
+                                      _homeProvider.differData.isEmpty
+                                          ? '0'
+                                          : _homeProvider.differData[0]
+                                              .kycrecordsadminsubmissionpending
+                                              .toString(),
                                       AppColors.white),
                                   hSpace(8),
                                   listItem(
                                       'SFTP Failed',
-                                      _homeProvider.result.isEmpty ? '0' :
-                                      _homeProvider.result[0].kycsftpfailed.toString(),
+                                      _homeProvider.result.isEmpty
+                                          ? '0'
+                                          : _homeProvider
+                                              .result[0].kycsftpfailed
+                                              .toString(),
                                       AppColors.purple,
                                       AppColors.purple,
                                       AppColors.white,
-                                      _homeProvider.differData.isEmpty ? '0' :
-                                      _homeProvider.differData[0].kycsftpfailed.toString(),
+                                      _homeProvider.differData.isEmpty
+                                          ? '0'
+                                          : _homeProvider
+                                              .differData[0].kycsftpfailed
+                                              .toString(),
                                       AppColors.white),
                                   hSpace(8),
                                   listItem(
                                       'SFTP Pending',
-                                      _homeProvider.result.isEmpty ? '0' :
-                                      _homeProvider.result[0].kycsftppending.toString(),
+                                      _homeProvider.result.isEmpty
+                                          ? '0'
+                                          : _homeProvider
+                                              .result[0].kycsftppending
+                                              .toString(),
                                       AppColors.lightRed,
                                       AppColors.white,
                                       AppColors.red,
-                                      _homeProvider.differData.isEmpty ? '0' :
-                                      _homeProvider.differData[0].kycsftppending.toString(),
+                                      _homeProvider.differData.isEmpty
+                                          ? '0'
+                                          : _homeProvider
+                                              .differData[0].kycsftppending
+                                              .toString(),
                                       AppColors.black),
                                   hSpace(8),
                                   listItem(
                                       'Approval Pending',
-                                      _homeProvider.result.isEmpty ? '0' :
-                                      _homeProvider.result[0]
-                                          .kycrecordscustomerapprovalpending
-                                          .toString(),
+                                      _homeProvider.result.isEmpty
+                                          ? '0'
+                                          : _homeProvider.result[0]
+                                              .kycrecordscustomerapprovalpending
+                                              .toString(),
                                       AppColors.lightRed,
                                       AppColors.white,
                                       AppColors.red,
-                                      _homeProvider.differData.isEmpty ? '0' :
-                                      _homeProvider.differData[0]
-                                          .kycrecordscustomerapprovalpending
-                                          .toString(),
+                                      _homeProvider.differData.isEmpty
+                                          ? '0'
+                                          : _homeProvider.differData[0]
+                                              .kycrecordscustomerapprovalpending
+                                              .toString(),
                                       AppColors.black),
                                   hSpace(8),
                                   listItem(
                                       'Kyc Hold',
-                                      _homeProvider.result.isEmpty ? '0' :
-                                      _homeProvider.result[0].kycholdcount.toString(),
+                                      _homeProvider.result.isEmpty
+                                          ? '0'
+                                          : _homeProvider.result[0].kycholdcount
+                                              .toString(),
                                       AppColors.purple,
                                       AppColors.purple,
                                       AppColors.white,
-                                      _homeProvider.differData.isEmpty ? '0' :
-                                      _homeProvider.differData[0].kycholdcount.toString(),
+                                      _homeProvider.differData.isEmpty
+                                          ? '0'
+                                          : _homeProvider
+                                              .differData[0].kycholdcount
+                                              .toString(),
                                       AppColors.white),
                                 ],
                               ),
@@ -268,80 +304,104 @@ class _HomePageState extends BaseState<HomePage> with BasicPage {
                                 children: [
                                   listItem(
                                       'Customer E-Signed',
-                                      _homeProvider.result.isEmpty ? '0' :
-                                      _homeProvider.result[0]
-                                          .kycrecordscustomeresigned
-                                          .toString(),
+                                      _homeProvider.result.isEmpty
+                                          ? '0'
+                                          : _homeProvider.result[0]
+                                              .kycrecordscustomeresigned
+                                              .toString(),
                                       AppColors.lightGreen,
                                       AppColors.white,
                                       AppColors.green,
-                                      _homeProvider.differData.isEmpty ? '0' :
-                                      _homeProvider.differData[0]
-                                          .kycrecordscustomeresigned
-                                          .toString(),
+                                      _homeProvider.differData.isEmpty
+                                          ? '0'
+                                          : _homeProvider.differData[0]
+                                              .kycrecordscustomeresigned
+                                              .toString(),
                                       AppColors.black),
                                   hSpace(8),
                                   listItem(
                                       'Submitted to KRA',
-                                      _homeProvider.result.isEmpty ? '0' :
-                                      _homeProvider.result[0]
-                                          .kycrecordssubmittedtokra
-                                          .toString(),
+                                      _homeProvider.result.isEmpty
+                                          ? '0'
+                                          : _homeProvider.result[0]
+                                              .kycrecordssubmittedtokra
+                                              .toString(),
                                       AppColors.lightGreen,
                                       AppColors.white,
                                       AppColors.green,
-                                      _homeProvider.differData.isEmpty ? '0' :
-                                      _homeProvider.differData[0]
-                                          .kycrecordssubmittedtokra
-                                          .toString(),
+                                      _homeProvider.differData.isEmpty
+                                          ? '0'
+                                          : _homeProvider.differData[0]
+                                              .kycrecordssubmittedtokra
+                                              .toString(),
                                       AppColors.black),
                                   hSpace(8),
                                   listItem(
                                       'SFTP Submitted',
-                                      _homeProvider.result.isEmpty ? '0' :
-                                      _homeProvider.result[0].kycsftpsubmitted.toString(),
+                                      _homeProvider.result.isEmpty
+                                          ? '0'
+                                          : _homeProvider
+                                              .result[0].kycsftpsubmitted
+                                              .toString(),
                                       AppColors.lightGreen,
                                       AppColors.white,
                                       AppColors.green,
-                                      _homeProvider.differData.isEmpty ? '0' :
-                                      _homeProvider.differData[0].kycsftpsubmitted.toString(),
+                                      _homeProvider.differData.isEmpty
+                                          ? '0'
+                                          : _homeProvider
+                                              .differData[0].kycsftpsubmitted
+                                              .toString(),
                                       AppColors.black),
                                   hSpace(8),
                                   listItem(
                                       'Records InProgress',
-                                      _homeProvider.result.isEmpty ? '0' :
-                                      _homeProvider.result[0].kycrecordsinprogress.toString(),
+                                      _homeProvider.result.isEmpty
+                                          ? '0'
+                                          : _homeProvider
+                                              .result[0].kycrecordsinprogress
+                                              .toString(),
                                       AppColors.lightGreen,
                                       AppColors.white,
                                       AppColors.green,
-                                      _homeProvider.differData.isEmpty ? '0' :
-                                      _homeProvider.differData[0]
-                                          .kycrecordsinprogress
-                                          .toString(),
+                                      _homeProvider.differData.isEmpty
+                                          ? '0'
+                                          : _homeProvider.differData[0]
+                                              .kycrecordsinprogress
+                                              .toString(),
                                       AppColors.black),
                                   hSpace(8),
                                   listItem(
                                       'KYC Verified',
-                                      _homeProvider.result.isEmpty ? '0' :
-                                      _homeProvider.result[0].kycrecordskycverified.toString(),
+                                      _homeProvider.result.isEmpty
+                                          ? '0'
+                                          : _homeProvider
+                                              .result[0].kycrecordskycverified
+                                              .toString(),
                                       AppColors.lightGreen,
                                       AppColors.white,
                                       AppColors.green,
-                                      _homeProvider.differData.isEmpty ? '0' :
-                                      _homeProvider.differData[0]
-                                          .kycrecordskycverified
-                                          .toString(),
+                                      _homeProvider.differData.isEmpty
+                                          ? '0'
+                                          : _homeProvider.differData[0]
+                                              .kycrecordskycverified
+                                              .toString(),
                                       AppColors.black),
                                   hSpace(8),
                                   listItem(
                                       'KYC Rejected',
-                                      _homeProvider.result.isEmpty ? '0' :
-                                      _homeProvider.result[0].kycrejectedcount.toString(),
+                                      _homeProvider.result.isEmpty
+                                          ? '0'
+                                          : _homeProvider
+                                              .result[0].kycrejectedcount
+                                              .toString(),
                                       AppColors.red,
                                       AppColors.red,
                                       AppColors.white,
-                                      _homeProvider.differData.isEmpty ? '0' :
-                                      _homeProvider.differData[0].kycrejectedcount.toString(),
+                                      _homeProvider.differData.isEmpty
+                                          ? '0'
+                                          : _homeProvider
+                                              .differData[0].kycrejectedcount
+                                              .toString(),
                                       AppColors.white),
                                 ],
                               )

@@ -6,6 +6,8 @@ class AppSharedPref {
   final String _token = "Token";
   final String _transData = "TransData";
   final String _summaryReport = "SummaryReport";
+  final String _kycRecords = "KycRecords";
+  final String _notificationId = "NotificationId";
 
   static SharedPreferences? _preferences;
 
@@ -55,6 +57,32 @@ class AppSharedPref {
       return data;
     }
     return '';
+  }
+
+  // Kyc Records
+  set kycRecords(int value) {
+    _saveToDisk(_kycRecords, value);
+  }
+
+  int get kycRecords {
+    var data = _getFromDisk(_kycRecords);
+    if (data != null) {
+      return data;
+    }
+    return 0;
+  }
+
+  // Notification Id
+  set notificationId(int value) {
+    _saveToDisk(_notificationId, value);
+  }
+
+  int get notificationId {
+    var data = _getFromDisk(_notificationId);
+    if (data != null) {
+      return data;
+    }
+    return 0;
   }
 
   // Transaction Data

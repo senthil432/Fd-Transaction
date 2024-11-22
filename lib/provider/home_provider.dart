@@ -9,6 +9,8 @@ class HomeProvider extends BaseProvider {
   List<TransactionData> differData = [];
   List<ExistingReport> summaryReport = [];
 
+  int notificationId = 0;
+
   // KRA Record
   Future<void> getKRARecordDetails() async {
     Map<String, String> input = {};
@@ -23,9 +25,12 @@ class HomeProvider extends BaseProvider {
       result.clear();
       summaryReport.clear();
 
-      errorToast('ApiSuccess');
+     // errorToast('ApiSuccess');
 
       result.addAll(r.result ?? []);
+
+      pref.kycRecords = r.result?[0].kycrecordsinitiated ?? 0;
+      pref.notificationId = 0;
 
       setValues(r.result ?? []);
       setSummaryReport(r.summaryReport ?? []);
@@ -34,7 +39,7 @@ class HomeProvider extends BaseProvider {
   }
 
   void setValues(List<Result> res) {
-    errorToast('SetKycDetails');
+   // errorToast('SetKycDetails');
 
     final now = DateTime.now();
     final String time = DateFormat('hh:mm a').format(now);
@@ -143,7 +148,7 @@ class HomeProvider extends BaseProvider {
   }
 
   void setSummaryReport(List<SummaryReport> list) {
-    errorToast('SetSummaryDetails');
+   // errorToast('SetSummaryDetails');
     summaryReport.clear();
 
     if (pref.getSummaryReport.isNotEmpty) {

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:workmanager/workmanager.dart';
 import '../utils/constants/app_colors.dart';
 import '../utils/constants/app_text_style.dart';
 import '../utils/di/app_di.dart';
@@ -108,5 +110,30 @@ mixin BasicPage<Page extends BasePage> on BaseState<Page> {
                 ),
               ),
             ]));
+  }
+
+
+  Future<void> notificationPermission() async {
+    const permission = Permission.notification;
+
+    if (await permission.isDenied) {
+      final result = await permission.request();
+
+      if (result.isGranted) {
+        // WorkManager Register
+        Workmanager().registerPeriodicTask(
+            "BoharrTrack",
+            "TrackNotification",
+            frequency: const Duration(minutes: 15)
+        );
+
+        print('Work Registered');
+
+      } else if (result.isDenied) {
+        await permission.request();
+      } else if (result.isPermanentlyDenied) {
+        openAppSettings();
+      }
+    }
   }
 }

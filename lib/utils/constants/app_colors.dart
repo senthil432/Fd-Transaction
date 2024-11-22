@@ -15,4 +15,9 @@ class AppColors {
   static const Color background = Color(0xFFF5F5F5);
   static const Color purple = Color(0xFF7A239C);
   static const Color yellow = Color(0xFFA68D29);
+
+  static const List<Color> gradientColors = [
+    Color(0xFF7534E8),
+    Color(0xFF3498DB),
+  ];
 }
